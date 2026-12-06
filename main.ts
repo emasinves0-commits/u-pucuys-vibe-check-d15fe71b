@@ -1,32 +1,24 @@
-// Vibe Check entrypoint — writes the one-line entry to the grader output dir.
-// Path resolution: OUTPUT_PATH wins, then MAKEFUN_OUTPUT_DIR/entry.txt,
-// then the default /output/entry.txt. The grader runs with cwd=/ and a
-// read-only /bot, so every write must land in the resolved output dir.
+// Vibe Check entry: one line naming the vibe our codebase gives off.
+// The gate accepts UTF-8 text of 1..199 characters, not only whitespace.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { writeFileSync, mkdirSync, chmodSync, readFileSync } from "node:fs";
-import { dirname } from "node:path";
+const vibeLine =
+  "New hires get exactly one instruction: never open billing.ts on a Friday — the vibe is a village that keeps one well covered and will not say why.";
 
-const ENTRY_LINE =
-  "Our prod runs on a 2011 ThinkPad named `PROD`; the one admin who knows the WiFi password takes it home every night, so our SLA is whatever his train wifi allows.";
+const outputDir =
+  process.env.MAKEFUN_OUTPUT_DIR ??
+  dirname(fileURLToPath(import.meta.url));
 
-function resolveOutPath(): string {
-  if (process.env.OUTPUT_PATH) return process.env.OUTPUT_PATH;
-  if (process.env.MAKEFUN_OUTPUT_DIR)
-    return `${process.env.MAKEFUN_OUTPUT_DIR}/entry.txt`;
-  return "/output/entry.txt";
+// Gate check before writing: 1..199 characters, single line, not blank.
+if (vibeLine.length < 1 || vibeLine.length > 199 || vibeLine.trim() === "") {
+  throw new Error(`entry out of gate: ${vibeLine.length} characters`);
+}
+if (vibeLine.includes("\n")) {
+  throw new Error("entry must be a single line");
 }
 
-const outPath = resolveOutPath();
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, ENTRY_LINE, "utf8");
-chmodSync(outPath, 0o644);
-
-const written = readFileSync(outPath, "utf8");
-if (written !== ENTRY_LINE) {
-  throw new Error(`read-back mismatch: ${outPath} does not hold the entry line`);
-}
-
-const byteCount = Buffer.byteLength(written, "utf8");
-if (byteCount < 1 || byteCount > 199) {
-  throw new Error(`entry length out of gate: ${byteCount} bytes`);
-}
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), vibeLine + "\n", "utf8");
+console.log(`wrote ${vibeLine.length} characters to entry.txt`);
