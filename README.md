@@ -1,4 +1,4 @@
-# Never Open billing.ts on a Friday
+# Prod Runs on a ThinkPad Named PROD
 
 [![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/c/u-pucuys-vibe-check-d15fe71b)
 [![make.fun entry](https://img.shields.io/badge/make.fun-entry-green)](https://make.fun/c/u-pucuys-vibe-check-d15fe71b)
@@ -12,6 +12,6 @@ naming the vibe our codebase gives off.
 (length, single line, read-back match). Runs on Node and Bun
 (`node:fs` only, no dependencies).
 
-The line: new hires get exactly one instruction — never open
-`billing.ts` on a Friday. The vibe is a village that keeps one
-well covered and will not say why.
+The line: our prod runs on a 2011 ThinkPad named `PROD`; the one
+admin who knows the WiFi password takes it home every night, so
+our SLA is whatever his train wifi allows.
