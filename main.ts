@@ -1,15 +1,16 @@
-// Vibe Check entrypoint (revision build): emits the single sealed line
-// naming the vibe our codebase gives off. The grader runs with cwd=/
-// and a read-only repo mount, so the destination comes from the
-// environment, never from a path relative to this file.
+// Vibe Check entrypoint (final-round revision build): emits the single
+// sealed line naming the vibe our codebase gives off. The grader runs
+// with cwd=/ and a read-only repo mount, so the destination comes from
+// the environment, never from a path relative to this file.
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// The sealed vibe line, byte for byte: a billing cron with a desperate
-// name, a CSV mailed into the void, and finance reading subject lines.
+// The sealed vibe line, byte for byte: an empty test file kept alive by
+// a conftest import, a March 2022 deletion that blocked a hotfix, and
+// the process armor it earned afterwards.
 const sealedVibe =
-  "Our billing runs on a cron job named `final_FINAL2` that emails a CSV to a mailbox nobody monitors, and finance reconciles the month from the subject lines.";
+  "`test_nothing.py` asserts nothing, but `conftest.py` imports it for the timezone fixture tests need; deleting it in March 2022 kept CI red through a hotfix, so it has two approvers and a README.";
 
 // The bounty gate accepts UTF-8 text of 1..199 characters on one line;
 // refuse to ship anything outside it rather than fail silently later.
@@ -34,11 +35,11 @@ function resolveDestination(): string {
 }
 
 assertGate(sealedVibe);
-// Byte-exact guard: the sealed line is 156 ASCII characters; fail loudly
+// Byte-exact guard: the sealed line is 194 ASCII characters; fail loudly
 // if a future edit silently alters the entry the gate was won with.
-if (Buffer.byteLength(sealedVibe, "utf8") !== 156) {
+if (Buffer.byteLength(sealedVibe, "utf8") !== 194) {
   throw new Error(
-    `sealedVibe must be 156 bytes, got ${Buffer.byteLength(sealedVibe, "utf8")}`,
+    `sealedVibe must be 194 bytes, got ${Buffer.byteLength(sealedVibe, "utf8")}`,
   );
 }
 const destination = resolveDestination();
